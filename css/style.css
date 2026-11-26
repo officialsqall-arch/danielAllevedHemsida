@@ -270,27 +270,42 @@ a:hover { color: var(--color-brick); }
     linear-gradient(rgba(6, 22, 28, 0.6), rgba(6, 22, 28, 0.6)),
     var(--color-navy) url("../assets/img/bg-gold-navy-rot-941.webp") center / cover no-repeat;
 }
-/* Avgränsning mot toppbilden: guldlinje som tonar ut mot kanterna, med ✦ i mitten */
-.offer-section { position: relative; }
-.offer-section::before {
+/* Avgränsning mellan sektioner: guldlinje som tonar ut mot kanterna, med ✦ i ett glapp i mitten */
+.offer-section,
+.plan-section,
+.refs-bg,
+.contact { position: relative; }
+.offer-section::before,
+.plan-section::before,
+.refs-bg::before,
+.contact::before {
   content: "";
   position: absolute;
   top: 0; left: 0; right: 0;
+  z-index: 1;
   height: 1px;
-  background: linear-gradient(90deg, rgba(201, 164, 79, 0) 5%, var(--color-gold-line) 50%, rgba(201, 164, 79, 0) 95%);
-  box-shadow: 0 0 12px rgba(217, 179, 106, 0.35);
+  background: linear-gradient(90deg,
+    rgba(201, 164, 79, 0) 5%,
+    var(--color-gold-line) calc(50% - 18px),
+    rgba(201, 164, 79, 0) calc(50% - 17px),
+    rgba(201, 164, 79, 0) calc(50% + 17px),
+    var(--color-gold-line) calc(50% + 18px),
+    rgba(201, 164, 79, 0) 95%);
 }
-.offer-section::after {
+.offer-section::after,
+.plan-section::after,
+.refs-bg::after,
+.contact::after {
   content: "✦";
   position: absolute;
   top: 0; left: 50%;
+  z-index: 1;
   transform: translate(-50%, -50%);
-  padding: 0 14px;
   font-size: 11px;
   line-height: 1;
-  color: var(--color-gold-light);
-  background: var(--color-navy-deep);
+  color: var(--color-gold-line);
 }
+.offer-section::after { color: var(--color-gold-light); }
 .offer-section .section-head { max-width: 760px; margin-bottom: 24px; }
 .offer-section h2 { color: #fff; }
 .offer-quote {
